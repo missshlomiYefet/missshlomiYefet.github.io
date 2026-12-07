@@ -170,10 +170,6 @@ const projects = [
     live:"https://family-orbit-beta.vercel.app",
     en:{t:"Family Orbit", d:"A household management app: kids' chores, family calendar, rewards shop and shopping list. One codebase runs as a desktop site, an installable phone PWA, and a store app. Hebrew and English."},
     he:{t:"משפחה על המסלול", d:"אפליקציה לניהול הבית: משימות לילדים, לוח שנה משפחתי, חנות פרסים ורשימת קניות. קוד אחד שרץ כאתר בדסקטופ, כ־PWA בטלפון וכאפליקציה לחנויות. בעברית ובאנגלית."} },
-  { kind:"app", icon:"🥗", grad:"linear-gradient(135deg,#2bb673,#7fd8a6)",
-    tags:["Expo","React Native","Claude API","Android"],
-    en:{t:"Nourish", d:"Native Android calorie and protein tracker. Say or type what you ate, Claude estimates calories and macros, and the day updates with tips and a good-day streak. Data stays on the phone."},
-    he:{t:"Nourish", d:"אפליקציית אנדרואיד למעקב קלוריות וחלבון. אומרים או כותבים מה אכלתי, Claude מעריך קלוריות ומקרו, והיום מתעדכן עם טיפים ורצף ימים טובים. הנתונים נשארים בטלפון."} },
   { kind:"dash", icon:"📦", grad:"linear-gradient(135deg,#1f4e79,#2e75b6)",
     tags:["JavaScript","Airtable API","Chart.js","ERD"],
     live:"https://missshlomiyefet.github.io/inventory-dashboard/", code:P+"inventory-dashboard", extraUrl:"https://missshlomiyefet.github.io/add-product-form/",
@@ -191,9 +187,9 @@ const projects = [
     he:{t:"מוסדות חינוך בישראל", d:"מוצאים בתי ספר, גני ילדים ומעונות יום ליד הבית, לפי עיר, סוג חינוך, זרם ושלב. ממשק בעברית מימין לשמאל."} },
   { kind:"auto", icon:"⚙️", grad:"linear-gradient(135deg,#374151,#6b7280)",
     tags:["Make","Tally","Google Sheets","Gmail","Slack"],
-    code:P+"mashkantakala-make-automation",
-    en:{t:"Mortgage Lead Automation", d:"A Make scenario for a mortgage consultancy: takes Tally form leads, validates them, checks duplicates, logs to Sheets, routes by service type, emails the lead through Gmail and alerts Slack for VIP leads."},
-    he:{t:"אוטומציית לידים ליועץ משכנתאות", d:"תרחיש Make ליועץ משכנתאות: מקבל לידים מטופס Tally, מוודא תקינות, בודק כפילויות, רושם ב־Sheets, מנתב לפי סוג שירות, שולח מייל בג'ימייל ומתריע ב־Slack על לידים VIP."} }
+    code:P+"mashkantakala-make-automation", spec:P+"mashkantakala-make-automation/blob/main/make-scenario-structure.json",
+    en:{t:"Make Automation: Mortgage Leads", d:"A Make scenario for a mortgage consultancy: takes Tally form leads, validates them, checks duplicates, logs to Sheets, routes by service type, emails the lead through Gmail and alerts Slack for VIP leads."},
+    he:{t:"אוטומציית Make: לידים למשכנתאות", d:"תרחיש Make ליועץ משכנתאות: מקבל לידים מטופס Tally, מוודא תקינות, בודק כפילויות, רושם ב־Sheets, מנתב לפי סוג שירות, שולח מייל בג'ימייל ומתריע ב־Slack על לידים VIP."} }
 ];
 
 let lang = localStorage.getItem("lang") || ((navigator.language||"").startsWith("he") ? "he" : "en");
