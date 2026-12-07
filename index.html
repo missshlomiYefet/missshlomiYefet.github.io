@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shira Yefet · AI Builder Portfolio</title>
+<meta name="description" content="Portfolio of Shira Yefet: financial systems analyst turned AI builder. Dashboards, automations, AI agents and apps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d4aff'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Georgia' font-weight='700'>S</text></svg>">
+<style>
+:root{
+  --bg:#faf8f5; --card:#fff; --ink:#1d1a26; --muted:#6a6577; --line:#e8e3dc;
+  --accent:#6d4aff; --accent-soft:#efeaff;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.nav nav{display:flex;gap:22px;align-items:center;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--accent)}
+
+.hero{padding:88px 0 56px}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.03em;margin:22px 0 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:60ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ink);transition:.15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+section{padding:56px 0}
+h2{font-size:32px;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:62ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(40,25,90,.10)}
+.thumb{height:120px;display:flex;align-items:flex-end;padding:16px 20px;color:#fff;font-size:34px;position:relative}
+.thumb .kind{position:absolute;top:14px;inset-inline-end:16px;font-size:12px;font-weight:600;background:rgba(255,255,255,.22);padding:3px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.body p{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:12px;background:#f3f0ea;border-radius:7px;padding:3px 9px;color:#4b4558}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-weight:600;font-size:15px}
+.links a{color:var(--accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--muted)}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about p{margin:0 0 14px;color:#3a3547}
+.skills{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.skills h3{margin:0 0 12px;font-size:17px}
+.skills ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{background:var(--accent-soft);color:#4a2fd1;border-radius:9px;padding:5px 12px;font-size:14px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.nav nav a.hide-m{display:none}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Shira Yefet</a>
+    <nav>
+      <a class="hide-m" href="#projects" data-i="nav_projects"></a>
+      <a class="hide-m" href="#about" data-i="nav_about"></a>
+      <button class="lang" id="langBtn" aria-label="Switch language">עברית</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow" data-i="eyebrow"></span>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="cta">
+      <a class="btn primary" href="#projects" data-i="cta1"></a>
+      <a class="btn ghost" href="https://github.com/missshlomiYefet" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 data-i="proj_h"></h2>
+      <p class="sub" data-i="proj_sub"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 data-i="about_h"></h2>
+        <div id="aboutText"></div>
+      </div>
+      <div class="skills">
+        <h3 data-i="skills_h"></h3>
+        <ul id="skillList"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Shira Yefet</span>
+    <a href="https://github.com/missshlomiYefet" target="_blank" rel="noopener">github.com/missshlomiYefet</a>
+  </div>
+</footer>
+
+<script>
+const T = {
+  en: {
+    nav_projects:"Projects", nav_about:"About",
+    eyebrow:"Available for AI builder roles",
+    h1:"I turn business problems into <em>working</em> AI products.",
+    lead:"Financial systems analyst moving into AI building: I scope with the client, design the flow, and build what I can myself — dashboards, automations, agents and apps.",
+    cta1:"See my projects",
+    proj_h:"Projects", proj_sub:"Things I specified, designed and built. Most have a live demo you can open.",
+    about_h:"About me", skills_h:"What I work with",
+    about:[
+      "I work full time as a financial information systems analyst. Over the years I've learned to think in edge cases, security scenarios, and both business and architectural flows.",
+      "Now I'm building the next chapter as an AI builder: working directly with clients to define what they need, mapping the process end to end, and building the solution myself wherever I can — with developers when it needs more depth.",
+      "I'm just as comfortable presenting the value to a client as I am telling them which requests aren't worth the development cost."
+    ],
+    live:"Live demo", code:"Code", spec:"Spec", extra:"Add-product form",
+    kind:{agent:"AI agent",app:"App",dash:"Dashboard",auto:"Automation"},
+    skills:["Requirements & specification","Business and architecture flows","Edge cases & security thinking","AI agents (Claude)","Make automations","React / TypeScript","Expo / React Native","Supabase","Airtable","GitHub Actions","Apify","Data dashboards"]
+  },
+  he: {
+    nav_projects:"פרויקטים", nav_about:"עליי",
+    eyebrow:"מחפשת תפקיד AI builder",
+    h1:"הופכת בעיות עסקיות ל<em>מוצרי AI</em> שעובדים.",
+    lead:"מנתחת מערכות מידע פיננסיות שעוברת לבנות עם AI: מאפיינת יחד עם הלקוח, מתכננת את ה־flow, ובונה בעצמי את מה שאפשר — דשבורדים, אוטומציות, סוכנים ואפליקציות.",
+    cta1:"לפרויקטים",
+    proj_h:"פרויקטים", proj_sub:"דברים שאפיינתי, תכננתי ובניתי. לרובם יש דמו חי שאפשר לפתוח.",
+    about_h:"עליי", skills_h:"הכלים שלי",
+    about:[
+      "אני עובדת במשרה מלאה כמנתחת מערכות מידע פיננסיות. עם השנים למדתי לחשוב על מקרי קצה, על תרחישי אבטחת מידע, ועל flow עסקי וארכיטקטוני.",
+      "עכשיו אני בונה את הפרק הבא כ־AI builder: עובדת ישירות מול לקוחות כדי להגדיר מה הם צריכים, ממפה את התהליך מקצה לקצה, ובונה בעצמי את הפתרון איפה שאפשר, ועם מפתחים איפה שצריך עומק.",
+      "אני יודעת להציג ללקוח את הערך שהוא מקבל, וגם לדעת מתי לעצור דרישות שיעלו הרבה בפיתוח ולא משתלמות."
+    ],
+    live:"דמו חי", code:"קוד", spec:"אפיון", extra:"טופס הוספת מוצר",
+    kind:{agent:"סוכן AI",app:"אפליקציה",dash:"דשבורד",auto:"אוטומציה"},
+    skills:["איסוף דרישות ואפיון","flow עסקי וארכיטקטוני","מקרי קצה ואבטחת מידע","סוכני AI (Claude)","אוטומציות ב־Make","React / TypeScript","Expo / React Native","Supabase","Airtable","GitHub Actions","Apify","דשבורדים"]
+  }
+};
+
+const P = "https://github.com/missshlomiYefet/";
+const projects = [
+  { kind:"agent", icon:"💸", grad:"linear-gradient(135deg,#6d4aff,#b04aff)",
+    tags:["Claude","Make","MacroDroid","Google Sheets","GitHub Pages"],
+    live:"https://missshlomiyefet.github.io/spend-tracker-agent/", code:P+"spend-tracker-agent", spec:P+"spend-tracker-agent/blob/main/spec.md",
+    en:{t:"Spend Tracker Agent", d:"Captures every Bit payment from an Android phone, classifies it into one of 10 spending categories with Claude (searching the web for unknown businesses), remembers regular payees, and shows a monthly dashboard."},
+    he:{t:"סוכן מעקב הוצאות", d:"קולט כל תשלום ב־Bit מהטלפון, מסווג אותו ל־10 קטגוריות עם Claude (כולל חיפוש ברשת של בתי עסק לא מוכרים), זוכר נמענים קבועים ומציג דשבורד חודשי."} },
+  { kind:"app", icon:"🏠", grad:"linear-gradient(135deg,#ff7a59,#ffb347)",
+    tags:["React","TypeScript","Supabase","Capacitor","PWA","Hebrew / English"],
+    live:"https://family-orbit-beta.vercel.app",
+    en:{t:"Family Orbit", d:"A household management app: kids' chores, family calendar, rewards shop and shopping list. One codebase runs as a desktop site, an installable phone PWA, and a store app. Hebrew and English."},
+    he:{t:"משפחה על המסלול", d:"אפליקציה לניהול הבית: משימות לילדים, לוח שנה משפחתי, חנות פרסים ורשימת קניות. קוד אחד שרץ כאתר בדסקטופ, כ־PWA בטלפון וכאפליקציה לחנויות. בעברית ובאנגלית."} },
+  { kind:"app", icon:"🥗", grad:"linear-gradient(135deg,#2bb673,#7fd8a6)",
+    tags:["Expo","React Native","Claude API","Android"],
+    en:{t:"Nourish", d:"Native Android calorie and protein tracker. Say or type what you ate, Claude estimates calories and macros, and the day updates with tips and a good-day streak. Data stays on the phone."},
+    he:{t:"Nourish", d:"אפליקציית אנדרואיד למעקב קלוריות וחלבון. אומרים או כותבים מה אכלתי, Claude מעריך קלוריות ומקרו, והיום מתעדכן עם טיפים ורצף ימים טובים. הנתונים נשארים בטלפון."} },
+  { kind:"dash", icon:"📦", grad:"linear-gradient(135deg,#1f4e79,#2e75b6)",
+    tags:["JavaScript","Airtable API","Chart.js","ERD"],
+    live:"https://missshlomiyefet.github.io/inventory-dashboard/", code:P+"inventory-dashboard", extraUrl:"https://missshlomiyefet.github.io/add-product-form/",
+    en:{t:"Inventory Dashboard", d:"Live inventory view for a three-branch computer store, reading straight from Airtable: shelf stock vs. really available, low-stock and late-delivery insights, suggested transfers between branches, and data checks on every load."},
+    he:{t:"דשבורד מלאי", d:"תצוגת מלאי חיה לחנות מחשבים עם שלושה סניפים, שקוראת ישירות מ־Airtable: מלאי על המדף מול זמין באמת, תובנות על חוסרים ואיחורי אספקה, הצעות להעברה בין סניפים ובדיקות נתונים בכל טעינה."} },
+  { kind:"dash", icon:"💱", grad:"linear-gradient(135deg,#0f9d8a,#4fd1c5)",
+    tags:["Apify","GitHub Actions","JavaScript"],
+    live:"https://missshlomiyefet.github.io/currency-exchange-dashboard/", code:P+"currency-exchange-dashboard", spec:P+"currency-exchange-dashboard/blob/main/SPEC.md",
+    en:{t:"NIS Currency Converter", d:"Shows what 10 major currencies are worth in shekels, with a two-way converter. A scheduled GitHub Action pulls fresh rates from an Apify Actor every 3 hours, so no token is ever exposed to the browser."},
+    he:{t:"ממיר מטבעות לשקל", d:"מציג כמה שווים 10 מטבעות מרכזיים בשקלים, עם ממיר דו־כיווני. GitHub Action מתוזמן מושך שערים עדכניים מ־Apify כל 3 שעות, כך שאף טוקן לא נחשף לדפדפן."} },
+  { kind:"dash", icon:"🏫", grad:"linear-gradient(135deg,#e0527a,#ff9a8b)",
+    tags:["JavaScript","Open data","RTL"],
+    live:"https://missshlomiyefet.github.io/schools_in_Israel_dashboard/", code:P+"schools_in_Israel_dashboard",
+    en:{t:"Schools in Israel", d:"Find schools, kindergartens and daycares near home, filtered by city, type of education, stream and stage. Hebrew, right-to-left interface."},
+    he:{t:"מוסדות חינוך בישראל", d:"מוצאים בתי ספר, גני ילדים ומעונות יום ליד הבית, לפי עיר, סוג חינוך, זרם ושלב. ממשק בעברית מימין לשמאל."} },
+  { kind:"auto", icon:"⚙️", grad:"linear-gradient(135deg,#374151,#6b7280)",
+    tags:["Make","Tally","Google Sheets","Gmail","Slack"],
+    code:P+"mashkantakala-make-automation",
+    en:{t:"Mortgage Lead Automation", d:"A Make scenario for a mortgage consultancy: takes Tally form leads, validates them, checks duplicates, logs to Sheets, routes by service type, emails the lead through Gmail and alerts Slack for VIP leads."},
+    he:{t:"אוטומציית לידים ליועץ משכנתאות", d:"תרחיש Make ליועץ משכנתאות: מקבל לידים מטופס Tally, מוודא תקינות, בודק כפילויות, רושם ב־Sheets, מנתב לפי סוג שירות, שולח מייל בג'ימייל ומתריע ב־Slack על לידים VIP."} }
+];
+
+let lang = localStorage.getItem("lang") || ((navigator.language||"").startsWith("he") ? "he" : "en");
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = t[el.dataset.i]);
+  document.getElementById("langBtn").textContent = lang === "he" ? "English" : "עברית";
+  document.getElementById("aboutText").innerHTML = t.about.map(p => "<p>"+p+"</p>").join("");
+  document.getElementById("skillList").innerHTML = t.skills.map(s => "<li>"+s+"</li>").join("");
+  document.getElementById("grid").innerHTML = projects.map(p => {
+    const c = p[lang];
+    const link = (u,l) => u ? `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>` : "";
+    return `<article class="card">
+      <div class="thumb" style="background:${p.grad}"><span>${p.icon}</span><span class="kind">${t.kind[p.kind]}</span></div>
+      <div class="body">
+        <h3>${c.t}</h3><p>${c.d}</p>
+        <div class="tags">${p.tags.map(x=>"<span>"+x+"</span>").join("")}</div>
+        <div class="links">${link(p.live,t.live)}${link(p.code,t.code)}${link(p.spec,t.spec)}${link(p.extraUrl,t.extra)}</div>
+      </div></article>`;
+  }).join("");
+  document.title = lang === "he" ? "שירה יפת · פורטפוליו AI builder" : "Shira Yefet · AI Builder Portfolio";
+}
+document.getElementById("langBtn").onclick = () => { lang = lang === "he" ? "en" : "he"; localStorage.setItem("lang", lang); render(); };
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
